@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243b">
+  <title>29er Settings Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">29</div>
+    <div>
+      <div class="eyebrow">SAILING TUNING LOG</div>
+      <h1>29er Settings Tracker</h1>
+    </div>
+    <button id="logoutBtn" class="button button-quiet hidden">Log out</button>
+  </header>
+
+  <main class="page">
+    <section id="setupNotice" class="panel notice hidden">
+      <h2>One quick setup step</h2>
+      <p>Add your Supabase Project URL and anon key in <code>config.js</code>, then refresh this page. Follow the README for instructions.</p>
+    </section>
+
+    <section id="authPanel" class="panel auth-panel">
+      <div class="section-kicker">YOUR PERSONAL TUNING LOG</div>
+      <h2>Sign in to your settings</h2>
+      <p class="muted">Create an account to save your boat settings online and access them on another device.</p>
+      <label>Email address<input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="At least 6 characters"></label>
+      <div class="button-row">
+        <button id="signInBtn" class="button button-primary">Sign in</button>
+        <button id="signUpBtn" class="button button-secondary">Create account</button>
+      </div>
+      <p id="authMessage" class="message" aria-live="polite"></p>
+    </section>
+
+    <div id="app" class="hidden">
+      <section class="welcome-row">
+        <div>
+          <div class="section-kicker">WEEKEND AFTER WEEKEND</div>
+          <h2>Your boat. Your settings.</h2>
+          <p class="muted">Record each setup and compare what changes with the conditions.</p>
+        </div>
+        <div class="count-card"><span id="entryCount">0</span><small>weekends logged</small></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker">NEW ENTRY</div>
+            <h2 id="formTitle">Add weekend settings</h2>
+          </div>
+          <span class="pill">29er</span>
+        </div>
+        <form id="settingsForm">
+          <input type="hidden" id="entryId">
+          <div class="form-grid">
+            <label>Date<input id="date" type="date" required></label>
+            <label>Venue<input id="venue" type="text" placeholder="e.g. Hayling Island"></label>
+            <label>Wind strength (knots)<input id="wind" type="number" min="0" step="0.5" placeholder="e.g. 12"></label>
+            <label>Wind direction
+              <select id="windDirection">
+                <option value="">Select direction</option><option>N</option><option>NE</option><option>E</option><option>SE</option><option>S</option><option>SW</option><option>W</option><option>NW</option><option>Variable</option>
+              </select>
+            </label>
+          </div>
+
+          <h3>Rig settings</h3>
+          <div class="form-grid">
+            <label>Mast rake<input id="mastRake" type="text" placeholder="Your measurement"></label>
+            <label>Rig tension<input id="rigTension" type="text" placeholder="Your measurement"></label>
+            <label>Shroud setting<input id="shroud" type="text"></label>
+            <label>Spreader length<input id="spreaderLength" type="text"></label>
+            <label>Spreader angle<input id="spreaderAngle" type="text"></label>
+            <label>Mast chocks<input id="mastChocks" type="text"></label>
+          </div>
+
+          <h3>Sail settings</h3>
+          <div class="form-grid">
+            <label>Cunningham<input id="cunningham" type="text"></label>
+            <label>Outhaul<input id="outhaul" type="text"></label>
+            <label>Kicker<input id="kicker" type="text"></label>
+            <label>Jib halyard tension<input id="jibHalyard" type="text"></label>
+            <label>Jib sheet tension<input id="jibSheet" type="text"></label>
+            <label>Jib car position<input id="jibCar" type="text"></label>
+            <label>Main sheet / traveller<input id="mainSheet" type="text"></label>
+          </div>
+
+          <label>Other settings / notes<textarea id="notes" rows="3" placeholder="Any other setup details..."></textarea></label>
+          <div class="button-row">
+            <button class="button button-primary" type="submit" id="saveBtn">Save weekend</button>
+            <button class="button button-secondary hidden" type="button" id="cancelEditBtn">Cancel edit</button>
+          </div>
+          <p id="formMessage" class="message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading history-heading">
+          <div>
+            <div class="section-kicker">YOUR RECORD</div>
+            <h2>Weekend history</h2>
+          </div>
+          <input id="search" class="search" type="search" placeholder="Search venue or date">
+        </div>
+        <p class="muted small">Choose two entries to compare their settings.</p>
+        <div id="historyList" class="history-list">
+          <p class="muted">Loading your settings…</p>
+        </div>
+        <div class="compare-bar">
+          <span id="compareHint">Select 2 weekends to compare.</span>
+          <button id="compareBtn" class="button button-secondary" disabled>Compare selected</button>
+        </div>
+        <div id="compareResult" class="compare-result hidden"></div>
+      </section>
+      <p class="footer-note">Your entries are linked to your account. Sign out when using a shared device.</p>
+    </div>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
